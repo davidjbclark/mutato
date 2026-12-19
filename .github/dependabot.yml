@@ -1,0 +1,389 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: "/gui"
+    schedule:
+      interval: daily
+    allow:
+      - dependency-type: all
+    groups:
+      cargo-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      cargo-security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: dotnet-sdk
+    directory: "/"
+    schedule:
+      interval: daily
+    allow:
+      - dependency-type: all
+    groups:
+      dotnet-sdk-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      dotnet-sdk-security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: daily
+    allow:
+      - dependency-type: all
+    groups:
+      github-actions-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      github-actions-security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: "/web"
+    schedule:
+      interval: daily
+    allow:
+      - dependency-type: all
+    groups:
+      npm-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      npm-security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: nuget
+    directories:
+      - "/assets/mascot-bake"
+      - "/experiments/E10_PollyXunit"
+      - "/experiments/E11_WarmPool"
+      - "/experiments/E12_Scale"
+      - "/experiments/E13_PollyTUnit"
+      - "/experiments/E15_CecilRewrite"
+      - "/experiments/E15_GapCompare"
+      - "/experiments/E15_Target"
+      - "/experiments/E16_CecilWarmPool"
+      - "/experiments/E17_PollyCecil"
+      - "/experiments/E18_Profile"
+      - "/experiments/E19_PollyWarm"
+      - "/experiments/E1_HarmonyCore"
+      - "/experiments/E20_HazardScan"
+      - "/experiments/E21_DnlibRewrite"
+      - "/experiments/E22_CecilSymbols"
+      - "/experiments/E23_RecursionGuard"
+      - "/experiments/E25_WeaveDump"
+      - "/experiments/E26_CscWrapper/GuardProbe"
+      - "/experiments/E26_CscWrapper/Probe"
+      - "/experiments/E26_CscWrapper/WrapProbe"
+      - "/experiments/E31_ConsoleUi/Hex1bDemo"
+      - "/experiments/E31_ConsoleUi/SpectreDemo"
+      - "/experiments/E31_ConsoleUi/XenoAtomDemo"
+      - "/experiments/E33_VsTestHost/Host"
+      - "/experiments/E33_VsTestHost/MSTestTests"
+      - "/experiments/E33_VsTestHost/NUnitTests"
+      - "/experiments/E33_VsTestHost/XunitV2Tests"
+      - "/experiments/E34_SummaryUi"
+      - "/experiments/E35_BuildProgress"
+      - "/experiments/E36_FscWrapper/HelloCli"
+      - "/experiments/E36_FscWrapper/HelloLib"
+      - "/experiments/E36_FscWrapper/Wrapper"
+      - "/experiments/E37_FscCheckCost/InlineBlame"
+      - "/experiments/E37_FscCheckCost/Probe"
+      - "/experiments/E38_SiteHistogram"
+      - "/experiments/E3_InProcessHost"
+      - "/experiments/E4_KillDetection"
+      - "/experiments/E527_ExprIncrement"
+      - "/experiments/E528_StringEmpty/counter"
+      - "/experiments/E5_AutoRun"
+      - "/experiments/E613_RangeTables/scan"
+      - "/experiments/E663_NUnitHost/proto"
+      - "/experiments/E6_SourceMapping"
+      - "/experiments/E7_RoslynHybrid"
+      - "/experiments/E8_LabelRecovery"
+      - "/experiments/E9_PollyScan"
+      - "/experiments/E_MSTestCancel/proto"
+      - "/sample/SampleLib"
+      - "/sample/SampleLib.Tests"
+      - "/src/Mutato.Agent"
+      - "/src/Mutato.Cli"
+      - "/src/Mutato.CscWrapper"
+      - "/src/Mutato.FscWrapper"
+      - "/src/Mutato.HostContract"
+      - "/src/Mutato.MtpDriver"
+      - "/src/Mutato.Runtime"
+      - "/src/Mutato.Testing"
+      - "/src/Mutato.VsTestDriver"
+      - "/src/Mutato.Xunit3Driver"
+      - "/src/Mutato.XunitDriver"
+      - "/src/Shared"
+      - "/tests/Agent.Tests"
+      - "/tests/Cli.Tests"
+      - "/tests/Engine.Tests"
+      - "/tests/FscRewriter.Tests"
+      - "/tests/Rewriter.Tests"
+      - "/tests/fixtures/AnalyzerStrict/AnalyzerStrict"
+      - "/tests/fixtures/AnalyzerStrict/AnalyzerStrict.Tests"
+      - "/tests/fixtures/BaseDirectory/BaseDirectory"
+      - "/tests/fixtures/BaseDirectory/BaseDirectory.Tests"
+      - "/tests/fixtures/BuiltUpState/BuiltUpState"
+      - "/tests/fixtures/BuiltUpState/BuiltUpState.Tests"
+      - "/tests/fixtures/CachedEffect/CachedEffect"
+      - "/tests/fixtures/CachedEffect/CachedEffect.Tests"
+      - "/tests/fixtures/ColdBail/ColdBail"
+      - "/tests/fixtures/ColdBail/ColdBail.Tests"
+      - "/tests/fixtures/ColdBudget/ColdBudget"
+      - "/tests/fixtures/ColdBudget/ColdBudget.Tests"
+      - "/tests/fixtures/ColdCctor/ColdCctor"
+      - "/tests/fixtures/ColdCctor/ColdCctor.Tests"
+      - "/tests/fixtures/ColdHang/ColdHang"
+      - "/tests/fixtures/ColdHang/ColdHang.Tests"
+      - "/tests/fixtures/CoverageCrash/CoverageCrash"
+      - "/tests/fixtures/CoverageCrash/CoverageCrash.Tests"
+      - "/tests/fixtures/DeepCallChain/DeepCallChain"
+      - "/tests/fixtures/DeepCallChain/DeepCallChain.Tests"
+      - "/tests/fixtures/DepsContextScan/DepsContextScan"
+      - "/tests/fixtures/DepsContextScan/DepsContextScan.Tests"
+      - "/tests/fixtures/EmptyLoopBody/EmptyLoopBody"
+      - "/tests/fixtures/EmptyLoopBody/EmptyLoopBody.Tests"
+      - "/tests/fixtures/FirstTouchCache/FirstTouchCache"
+      - "/tests/fixtures/FirstTouchCache/FirstTouchCache.Tests"
+      - "/tests/fixtures/FirstTouchOrder/FirstTouchOrder"
+      - "/tests/fixtures/FirstTouchOrder/FirstTouchOrder.Tests"
+      - "/tests/fixtures/GeneratedCodeExclusion/GeneratedCodeExclusion"
+      - "/tests/fixtures/GeneratedCodeExclusion/GeneratedCodeExclusion.Tests"
+      - "/tests/fixtures/GeneratedPartials/GeneratedPartials"
+      - "/tests/fixtures/GeneratedPartials/GeneratedPartials.Tests"
+      - "/tests/fixtures/HotLoopCoverage/HotLoopCoverage"
+    schedule:
+      interval: daily
+    allow:
+      - dependency-type: all
+    groups:
+      nuget-a-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      nuget-a-security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: nuget
+    directories:
+      - "/tests/fixtures/HotLoopCoverage/HotLoopCoverage.Tests"
+      - "/tests/fixtures/HungTest/HungTest"
+      - "/tests/fixtures/HungTest/HungTest.Tests"
+      - "/tests/fixtures/HungVsTest/HungVsTest"
+      - "/tests/fixtures/HungVsTest/HungVsTest.Tests"
+      - "/tests/fixtures/HungXunit/HungXunit"
+      - "/tests/fixtures/HungXunit/HungXunit.Tests"
+      - "/tests/fixtures/KnownVerdicts/KnownVerdicts"
+      - "/tests/fixtures/KnownVerdicts/KnownVerdicts.Tests"
+      - "/tests/fixtures/LaneContention/LaneContention"
+      - "/tests/fixtures/LaneContention/LaneContention.Tests"
+      - "/tests/fixtures/LaneTimeouts/LaneTimeouts"
+      - "/tests/fixtures/LaneTimeouts/LaneTimeouts.Tests"
+      - "/tests/fixtures/LeftOutSuites/Lib"
+      - "/tests/fixtures/LeftOutSuites/Lib.AotTests"
+      - "/tests/fixtures/LeftOutSuites/Lib.Broken.Tests"
+      - "/tests/fixtures/LeftOutSuites/Lib.NoRunner.Tests"
+      - "/tests/fixtures/LeftOutSuites/Lib.Red.Tests"
+      - "/tests/fixtures/LeftOutSuites/Lib.Tests"
+      - "/tests/fixtures/MSTestSettings/Target"
+      - "/tests/fixtures/MSTestSettings/Tests"
+      - "/tests/fixtures/MixedAdapterVsTest/MixedAdapterVsTest"
+      - "/tests/fixtures/MixedAdapterVsTest/MixedAdapterVsTest.Tests"
+      - "/tests/fixtures/MsTestClassic/MsTestClassic"
+      - "/tests/fixtures/MsTestClassic/MsTestClassic.Tests"
+      - "/tests/fixtures/MsTestMtpHost/MsTestMtpHost"
+      - "/tests/fixtures/MsTestMtpHost/MsTestMtpHost.Tests"
+      - "/tests/fixtures/MtpOlderFloor/MtpOlderFloor"
+      - "/tests/fixtures/MtpOlderFloor/MtpOlderFloor.Tests"
+      - "/tests/fixtures/MtpRollForward/MtpRollForward"
+      - "/tests/fixtures/MtpRollForward/MtpRollForward.Tests"
+      - "/tests/fixtures/NUnit3VsTest/NUnit3VsTest"
+      - "/tests/fixtures/NUnit3VsTest/NUnit3VsTest.Tests"
+      - "/tests/fixtures/NUnitMtp/NUnitMtp"
+      - "/tests/fixtures/NUnitMtp/NUnitMtp.Tests"
+      - "/tests/fixtures/NUnitNative/NUnitNative"
+      - "/tests/fixtures/NUnitNative/NUnitNative.Tests"
+      - "/tests/fixtures/NUnitOldAdapter/NUnitOldAdapter"
+      - "/tests/fixtures/NUnitOldAdapter/NUnitOldAdapter.Tests"
+      - "/tests/fixtures/NUnitStderrVsTest/NUnitStderrVsTest"
+      - "/tests/fixtures/NUnitStderrVsTest/NUnitStderrVsTest.Tests"
+      - "/tests/fixtures/NUnitVsTest/NUnitVsTest"
+      - "/tests/fixtures/NUnitVsTest/NUnitVsTest.Tests"
+      - "/tests/fixtures/NativeAssets/NativeAssets"
+      - "/tests/fixtures/NativeAssets/NativeAssets.Tests"
+      - "/tests/fixtures/NativeAssets/NativeAssets.VsTests"
+      - "/tests/fixtures/NativeAssets/NativeAssets.XunitTests"
+      - "/tests/fixtures/NonIdempotentSuite/NonIdempotentSuite"
+      - "/tests/fixtures/NonIdempotentSuite/NonIdempotentSuite.Tests"
+      - "/tests/fixtures/OrderGate/OrderGate"
+      - "/tests/fixtures/OrderGate/OrderGate.Tests"
+      - "/tests/fixtures/OutputDepth/OutputDepth"
+      - "/tests/fixtures/OutputDepth/OutputDepth.Tests"
+      - "/tests/fixtures/OutputFolderWrites/OutputFolderWrites"
+      - "/tests/fixtures/OutputFolderWrites/OutputFolderWrites.Tests"
+      - "/tests/fixtures/OwnStackGuard/OwnStackGuard"
+      - "/tests/fixtures/OwnStackGuard/OwnStackGuard.Tests"
+      - "/tests/fixtures/PassedCountGate/PassedCountGate"
+      - "/tests/fixtures/PassedCountGate/PassedCountGate.Tests"
+      - "/tests/fixtures/PinnedRefTf/PinnedRefTf"
+      - "/tests/fixtures/PinnedRefTf/PinnedRefTf.Tests"
+      - "/tests/fixtures/PoisonedCache/PoisonedCache"
+      - "/tests/fixtures/PoisonedCache/PoisonedCache.Tests"
+      - "/tests/fixtures/ReleaseOnlyGreen/ReleaseOnlyGreen"
+      - "/tests/fixtures/ReleaseOnlyGreen/ReleaseOnlyGreen.Tests"
+      - "/tests/fixtures/RerunDrift/RerunDrift"
+      - "/tests/fixtures/RerunDrift/RerunDrift.FSharp"
+      - "/tests/fixtures/RerunDrift/RerunDrift.FSharp.XunitV2.Tests"
+      - "/tests/fixtures/RerunDrift/RerunDrift.NUnit.Tests"
+      - "/tests/fixtures/RerunDrift/RerunDrift.TUnit.Tests"
+      - "/tests/fixtures/RerunDrift/RerunDrift.Xunit.Tests"
+      - "/tests/fixtures/RerunDrift/RerunDrift.XunitV2.Tests"
+      - "/tests/fixtures/SelectionScope/SelectionScope"
+      - "/tests/fixtures/SelectionScope/SelectionScope.Tests"
+      - "/tests/fixtures/SerialSuite/SerialSuite"
+      - "/tests/fixtures/SerialSuite/SerialSuite.Tests"
+      - "/tests/fixtures/SetUpCredit/SetUpCredit"
+      - "/tests/fixtures/SetUpCredit/SetUpCredit.MSTest"
+      - "/tests/fixtures/SetUpCredit/SetUpCredit.TUnit"
+      - "/tests/fixtures/SharedFixtures/SharedFixtures"
+      - "/tests/fixtures/SharedFixtures/SharedFixtures.Tests"
+      - "/tests/fixtures/SharedFixtures/SharedFixtures.Xunit3.Tests"
+      - "/tests/fixtures/SharedTfmSuites/Lib"
+      - "/tests/fixtures/SharedTfmSuites/Lib.IntegrationTests"
+      - "/tests/fixtures/SharedTfmSuites/Lib.Legacy.Tests"
+      - "/tests/fixtures/SharedTfmSuites/Lib.Tests"
+      - "/tests/fixtures/SharedTfmSuites/broken/Lib.Unreadable.Tests"
+      - "/tests/fixtures/SharedTfmSuites/samples/Demo.Tests"
+      - "/tests/fixtures/SiblingProjects/SiblingProjects"
+      - "/tests/fixtures/SiblingProjects/SiblingProjects.Tests"
+      - "/tests/fixtures/SinceScope/SinceScope"
+      - "/tests/fixtures/SinceScope/SinceScope.Tests"
+      - "/tests/fixtures/SlowClassFixture/SlowClassFixture"
+      - "/tests/fixtures/SlowClassFixture/SlowClassFixture.Tests"
+      - "/tests/fixtures/SnapshotCollision/SnapshotCollision"
+      - "/tests/fixtures/SnapshotCollision/SnapshotCollision.Tests"
+      - "/tests/fixtures/StartupCoverage/StartupCoverage"
+      - "/tests/fixtures/StartupCoverage/StartupCoverage.Tests"
+      - "/tests/fixtures/StaticInitHelper/StaticInitHelper"
+      - "/tests/fixtures/StaticInitHelper/StaticInitHelper.Tests"
+    schedule:
+      interval: daily
+    allow:
+      - dependency-type: all
+    groups:
+      nuget-b-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      nuget-b-security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: nuget
+    directories:
+      - "/tests/fixtures/StaticLambda/StaticLambda"
+      - "/tests/fixtures/StaticLambda/StaticLambda.Tests"
+      - "/tests/fixtures/SymlinkedPath/SymlinkedPath"
+      - "/tests/fixtures/SymlinkedPath/SymlinkedPath.Tests"
+      - "/tests/fixtures/TUnitAdaptiveLimit/TUnitAdaptiveLimit"
+      - "/tests/fixtures/TUnitAdaptiveLimit/TUnitAdaptiveLimit.Tests"
+      - "/tests/fixtures/TUnitClassSelection/TUnitClassSelection"
+      - "/tests/fixtures/TUnitClassSelection/TUnitClassSelection.Tests"
+      - "/tests/fixtures/TUnitColdCount/TUnitColdCount"
+      - "/tests/fixtures/TUnitColdCount/TUnitColdCount.Tests"
+      - "/tests/fixtures/TUnitColdProbe/TUnitColdProbe"
+      - "/tests/fixtures/TUnitColdProbe/TUnitColdProbe.Tests"
+      - "/tests/fixtures/TUnitDirectConditionalSkip/TUnitDirectConditionalSkip"
+      - "/tests/fixtures/TUnitDirectConditionalSkip/TUnitDirectConditionalSkip.Tests"
+      - "/tests/fixtures/TUnitDirectLeftovers/TUnitDirectLeftovers"
+      - "/tests/fixtures/TUnitDirectLeftovers/TUnitDirectLeftovers.Tests"
+      - "/tests/fixtures/TUnitDirectOverloads/TUnitDirectOverloads"
+      - "/tests/fixtures/TUnitDirectOverloads/TUnitDirectOverloads.Tests"
+      - "/tests/fixtures/TUnitDirectRedBaseline/TUnitDirectRedBaseline"
+      - "/tests/fixtures/TUnitDirectRedBaseline/TUnitDirectRedBaseline.Tests"
+      - "/tests/fixtures/TUnitDirectSkips/TUnitDirectSkips"
+      - "/tests/fixtures/TUnitDirectSkips/TUnitDirectSkips.Tests"
+      - "/tests/fixtures/TUnitDirectSuppressedFlow/TUnitDirectSuppressedFlow"
+      - "/tests/fixtures/TUnitDirectSuppressedFlow/TUnitDirectSuppressedFlow.Tests"
+      - "/tests/fixtures/TUnitHooks/TUnitHooks"
+      - "/tests/fixtures/TUnitHooks/TUnitHooks.Tests"
+      - "/tests/fixtures/TUnitLoneSurrogate/TUnitLoneSurrogate"
+      - "/tests/fixtures/TUnitLoneSurrogate/TUnitLoneSurrogate.Tests"
+      - "/tests/fixtures/TUnitOlderLostFailure/TUnitOlderLostFailure"
+      - "/tests/fixtures/TUnitOlderLostFailure/TUnitOlderLostFailure.Tests"
+      - "/tests/fixtures/TUnitPropertyInjection/TUnitPropertyInjection"
+      - "/tests/fixtures/TUnitPropertyInjection/TUnitPropertyInjection.Tests"
+      - "/tests/fixtures/TUnitRunnerUnbuildable/TUnitRunnerUnbuildable"
+      - "/tests/fixtures/TUnitRunnerUnbuildable/TUnitRunnerUnbuildable.Tests"
+      - "/tests/fixtures/TUnitSerialRedBaseline/TUnitSerialRedBaseline"
+      - "/tests/fixtures/TUnitSerialRedBaseline/TUnitSerialRedBaseline.Tests"
+      - "/tests/fixtures/TargetsSuites/All.Tests"
+      - "/tests/fixtures/TargetsSuites/Core"
+      - "/tests/fixtures/TargetsSuites/Core.Tests"
+      - "/tests/fixtures/TargetsSuites/Extras"
+      - "/tests/fixtures/TestConfigSerial/TestConfigSerial"
+      - "/tests/fixtures/TestConfigSerial/TestConfigSerial.Tests"
+      - "/tests/fixtures/TestRuntimeConfig/TestRuntimeConfig"
+      - "/tests/fixtures/TestRuntimeConfig/TestRuntimeConfig.Tests"
+      - "/tests/fixtures/TheoryRows/TheoryRows"
+      - "/tests/fixtures/TheoryRows/TheoryRows.Tests"
+      - "/tests/fixtures/TpaCompile/TpaCompile"
+      - "/tests/fixtures/TpaCompile/TpaCompile.Tests"
+      - "/tests/fixtures/TraceIsolation/TraceIsolation"
+      - "/tests/fixtures/TraceIsolation/TraceIsolation.Tests"
+      - "/tests/fixtures/TwoSuites/Lib"
+      - "/tests/fixtures/TwoSuites/Lib.Integration.Tests"
+      - "/tests/fixtures/TwoSuites/Lib.Red.Tests"
+      - "/tests/fixtures/TwoSuites/Lib.Tests"
+      - "/tests/fixtures/TwoTargets/Core"
+      - "/tests/fixtures/TwoTargets/Extras"
+      - "/tests/fixtures/TwoTargets/TwoTargets.Tests"
+      - "/tests/fixtures/TwoTfmTarget/TwoTfmTarget"
+      - "/tests/fixtures/TwoTfmTarget/TwoTfmTarget.Helper"
+      - "/tests/fixtures/TwoTfmTarget/TwoTfmTarget.Tests"
+      - "/tests/fixtures/TypeInitDefault/TypeInitDefault"
+      - "/tests/fixtures/TypeInitDefault/TypeInitDefault.Tests"
+      - "/tests/fixtures/VerifyRerun/OldVerifyStub"
+      - "/tests/fixtures/VerifyRerun/VerifyRerun"
+      - "/tests/fixtures/VerifyRerun/VerifyRerun.AssertOnly.Tests"
+      - "/tests/fixtures/VerifyRerun/VerifyRerun.OldVerify.Tests"
+      - "/tests/fixtures/VerifyRerun/VerifyRerun.TUnit.Tests"
+      - "/tests/fixtures/VerifyRerun/VerifyRerun.XunitV2.Tests"
+      - "/tests/fixtures/VerifyRerun/VerifyRerun.XunitV3.Tests"
+      - "/tests/fixtures/VsTestOnly/VsTestOnly"
+      - "/tests/fixtures/VsTestOnly/VsTestOnly.NoRunner.Tests"
+      - "/tests/fixtures/VsTestOnly/VsTestOnly.Tests"
+      - "/tests/fixtures/WarmFirstLeftovers/WarmFirstLeftovers"
+      - "/tests/fixtures/WarmFirstLeftovers/WarmFirstLeftovers.Tests"
+      - "/tests/fixtures/WarnAsError/WarnAsError"
+      - "/tests/fixtures/WarnAsError/WarnAsError.Tests"
+      - "/tests/fixtures/XunitV3Four/XunitV3Four"
+      - "/tests/fixtures/XunitV3Four/XunitV3Four.Tests"
+      - "/tests/fixtures/XunitV3FourFidelity/XunitV3FourFidelity"
+      - "/tests/fixtures/XunitV3FourFidelity/XunitV3FourFidelity.Tests"
+      - "/tests/fixtures/ZeroCoverage/ZeroCoverage"
+      - "/tests/fixtures/ZeroCoverage/ZeroCoverage.Tests"
+      - "/web/wasm"
+    schedule:
+      interval: daily
+    allow:
+      - dependency-type: all
+    groups:
+      nuget-c-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      nuget-c-security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: rust-toolchain
+    directory: "/gui"
+    schedule:
+      interval: daily
+    allow:
+      - dependency-type: all
+    groups:
+      rust-toolchain-version-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+      rust-toolchain-security-updates:
+        applies-to: security-updates
+        patterns: ["*"]
