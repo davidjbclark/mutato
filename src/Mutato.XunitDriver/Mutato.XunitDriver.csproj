@@ -24,8 +24,8 @@
        at the first 4.x release (renovate.json excludes it). PrivateAssets keeps these out of
        every referencing project's restore graph. -->
   <ItemGroup>
-    <PackageReference Include="xunit.v3.extensibility.core" Version="4.0.0" ExcludeAssets="build;buildTransitive" PrivateAssets="all" />
-    <PackageReference Include="xunit.v3.runner.common" Version="4.0.0" PrivateAssets="all" />
+    <PackageReference Include="xunit.v3.extensibility.core" Version="4.0.4" ExcludeAssets="build;buildTransitive" PrivateAssets="all" />
+    <PackageReference Include="xunit.v3.runner.common" Version="4.0.4" PrivateAssets="all" />
   </ItemGroup>
 
 </Project>
