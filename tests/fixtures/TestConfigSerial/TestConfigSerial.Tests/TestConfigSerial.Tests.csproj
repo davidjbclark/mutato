@@ -11,7 +11,7 @@
          TestConfigSerial.Tests.testconfig.json. There is no xunit.runner.json. -->
     <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
     <!-- TestConfigSerialTests moves a copy to 4.x through this property. -->
-    <XunitVersion>3.2.2</XunitVersion>
+    <XunitVersion>4.0.4</XunitVersion>
     <DefineConstants Condition="$([System.Version]::Parse('$(XunitVersion)').Major) &gt;= 4">$(DefineConstants);XUNIT4</DefineConstants>
   </PropertyGroup>
 
