@@ -36,7 +36,8 @@ but on a large project a PR-scoped run is the difference between "runs on every 
   out of the score, one is excused and two fail. Whole-target runs are excused nothing.
 - **Empty diff = pass.** No changed `.cs` lines (docs-only PR) → a one-line explanation,
   an empty-but-well-formed Stryker JSON when `--json` was asked for (its `config.diff.nothingToMutate`
-  says why), a "nothing to mutate in the diff" section in the GitHub job summary, exit 0, no build.
+  says why), an HTML report that says the same in place of the last run's, a "nothing to mutate in the
+  diff" section in the GitHub job summary, exit 0, no build.
 - **Scoping, not verdict caching.** `--since` drops what's out of scope rather than
   reusing a verdict for it, so the report covers the diff only. Every mutant in scope is
   scored against today's suite; its own lines changed, so the run history (#501, #502)

@@ -219,6 +219,24 @@ public class SinceScopeTests
         await Assert.That(File.ReadAllText(summary)).StartsWith("### ⚪ Mutato: nothing to mutate in the diff");
     }
 
+    /// <summary>The default report is one file every run writes, so a run that stops early must not leave the last run's
+    /// there.</summary>
+    [Test]
+    public async Task Clean_tree_replaces_the_last_run_s_html_report()
+    {
+        var dir = SetUpRepo("since-clean-html");
+        var html = Path.Combine(dir, ".mutato", "reports", "mutation-report.html");
+        Directory.CreateDirectory(Path.GetDirectoryName(html)!);
+        File.WriteAllText(html, "the last run's report");
+
+        var run = Mutate(dir, "--project", Target, "--test-project", Tests, "--since", "HEAD");
+
+        await Assert.That(run.ExitCode).IsEqualTo(0).Because(run.Merged);
+        await Assert.That(run.StdOut).DoesNotContain("baseline");
+        await Assert.That(File.ReadAllText(html)).Contains("\"noScore\":\"no .cs or .fs changes\"")
+            .Because(run.Merged);
+    }
+
     static JsonNode DiffIn(string json) => JsonNode.Parse(File.ReadAllText(json))!["config"]!["diff"]!;
 
     /// <summary>A clean tree still checks the selectors: a typo must stop the run, not pass with it.</summary>

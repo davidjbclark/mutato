@@ -1,5 +1,6 @@
 using Mutato;
 using Mutato.Cli;
+using Mutato.Cli.Setup;
 
 namespace Cli.Tests;
 
@@ -7,10 +8,18 @@ namespace Cli.Tests;
 /// A build that leaves no mutants stops the run before the baseline: a library whose every source file carries an
 /// <c>&lt;auto-generated&gt;</c> header needs no coverage pass. The reason names the flag when
 /// generated files the run's scope would have mutated were skipped, and only then, and says what the code itself
-/// excluded: <c>[ExcludeFromCodeCoverage]</c>, <c>ignore-methods</c> and invariant calls.
+/// excluded: <c>[ExcludeFromCodeCoverage]</c>, <c>ignore-methods</c> and invariant calls. The run still writes its
+/// HTML report, so the last run's can't be read as this one's.
 /// </summary>
 public class NothingToMutateTests
 {
+    private const string LastRun = "the last run's report";
+
+    private readonly string dir = Directory.CreateTempSubdirectory("mutato-nothing-to-mutate-").FullName;
+
+    [After(Test)]
+    public void DeleteDir() => Directory.Delete(dir, recursive: true);
+
     [Test]
     public async Task Skipped_generated_files_name_the_flag()
     {
@@ -76,4 +85,61 @@ public class NothingToMutateTests
             .IsEqualTo(1);
         await Assert.That(RunScope.GeneratedInScope(skipped, null, null, ["/r/src/Calc.cs"])).IsEqualTo(0);
     }
+
+    [Test]
+    public async Task The_html_report_replaces_the_last_run_s_and_says_why_it_is_empty()
+    {
+        var html = LastReport();
+
+        var exit = RunScope.WriteEmptyReport(Plan(html), "no mutants in Widget*.cs", []);
+
+        await Assert.That(exit).IsEqualTo(0);
+        using var payload = ScoreSummaryTests.Payload(File.ReadAllText(html));
+        await Assert.That(payload.RootElement.GetProperty("nothingToMutate").GetBoolean()).IsTrue();
+        await Assert.That(payload.RootElement.GetProperty("noScore").GetString()).IsEqualTo("no mutants in Widget*.cs");
+    }
+
+    [Test]
+    public async Task The_html_report_says_when_comments_disabled_every_mutant()
+    {
+        var html = LastReport();
+        var disabled = new Mutant
+        {
+            Id = 1,
+            DeclaringType = "Widget",
+            MethodName = "Area",
+            Operator = "Arithmetic",
+            Symbol = "+ -> -",
+            Replacement = "a - b",
+            Disabled = "not worth a test",
+        };
+
+        RunScope.WriteEmptyReport(Plan(html), "no mutants in Widget*.cs", [disabled]);
+
+        using var payload = ScoreSummaryTests.Payload(File.ReadAllText(html));
+        await Assert.That(payload.RootElement.GetProperty("noScore").GetString())
+            .IsEqualTo("every mutant in scope is disabled by a comment, so none ran");
+    }
+
+    [Test]
+    public async Task No_html_writes_no_report()
+    {
+        var html = LastReport();
+
+        RunScope.WriteEmptyReport(Plan(html) with { NoHtml = true }, "no mutants in Widget*.cs", []);
+
+        await Assert.That(File.ReadAllText(html)).IsEqualTo(LastRun);
+    }
+
+    private string LastReport()
+    {
+        var html = Path.Combine(dir, "report.html");
+        File.WriteAllText(html, LastRun);
+        return html;
+    }
+
+    private RunPlan Plan(string html) =>
+        OverlappedRecheckTests.Plan(dir, Path.Combine(dir, "Widgets.Tests.dll"), Path.Combine(dir, "Widgets.csproj"),
+            TimeProvider.System) with
+        { Html = html, NoHtml = false };
 }

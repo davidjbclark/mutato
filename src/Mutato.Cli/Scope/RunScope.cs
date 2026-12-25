@@ -167,9 +167,7 @@ internal static class RunScope
     }
 
     /// <summary>--since found nothing to run: report the empty scope as a pass (exit 0).
-    /// An empty Stryker JSON is still written when asked for, so CI report parsers see a
-    /// well-formed artifact; the HTML report only when disabled mutants are left to list — else this message is the
-    /// artifact. <paramref name="excluded"/> is
+    /// The reports are still written, empty (<see cref="WriteEmptyReport"/>). <paramref name="excluded"/> is
     /// what the build left out on purpose, from <see cref="InstrumentationRecovery.ExcludedSaid"/>; <paramref
     /// name="disabled"/> the mutants left in scope that a disable comment took out, which both reports still list.</summary>
     public static int SinceNothingToMutate(RunPlan plan, string why, int generated = 0, string? excluded = null,
@@ -243,10 +241,10 @@ internal static class RunScope
         return WriteEmptyReport(plan, why, disabled);
     }
 
-    // Nothing ran, so nothing scored: the JSON, when asked for, is well-formed and empty but for the mutants a disable
-    // comment took out. Those are the one thing a report says here, so the HTML report is written only for them.
-    // A --since run also says so in the GitHub job summary, where its score would have been.
-    private static int WriteEmptyReport(RunPlan plan, string why, IReadOnlyList<Mutant> disabled)
+    /// <summary>Nothing ran, so nothing scored: the reports are well-formed and empty but for the mutants a disable
+    /// comment took out. The HTML report is written even with none to list, as the last run's would otherwise be read as
+    /// this one's. A --since run also says so in the GitHub job summary, where its score would have been.</summary>
+    internal static int WriteEmptyReport(RunPlan plan, string why, IReadOnlyList<Mutant> disabled)
     {
         var diff = DiffScope.Of(plan);
         var outcome = RunOutcome.Empty with { Disabled = disabled };
@@ -258,7 +256,7 @@ internal static class RunScope
             Out.Say($"  Stryker JSON: {jf}");
         }
 
-        if (disabled.Count > 0 && !plan.NoHtml)
+        if (!plan.NoHtml)
         {
             var hf = plan.Html ?? RunReporter.Current?.DefaultHtmlReport
                 ?? MutatoDir.DefaultHtmlReportPath(Directory.GetCurrentDirectory());
@@ -268,7 +266,7 @@ internal static class RunScope
             }
 
             RunReport.WriteArtifact(hf, HtmlReport.Render(outcome, Path.GetFileName(plan.Project), plan.Time,
-                noScore: "every mutant in scope is disabled by a comment, so none ran",
+                noScore: disabled.Count > 0 ? "every mutant in scope is disabled by a comment, so none ran" : why,
                 high: plan.Config.Thresholds?.High, thresholdBreak: plan.ThresholdBreak, diff: diff,
                 nothingToMutate: true));
             RunReporter.Current?.ReportWritten(hf);

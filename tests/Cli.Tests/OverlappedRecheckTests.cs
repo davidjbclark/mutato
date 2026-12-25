@@ -386,7 +386,7 @@ public class OverlappedRecheckTests
         }
     }
 
-    private static RunPlan Plan(string dir, string tests, string targetProj, TimeProvider time) =>
+    internal static RunPlan Plan(string dir, string tests, string targetProj, TimeProvider time) =>
         new(
             new MutationConfig(),
             new BuildTooling(dir, null, true, time, false, "Debug"),
