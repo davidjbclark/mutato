@@ -22,8 +22,8 @@
        MtpRollForward fixture keeps exercising a real roll-forward — its guard in
        IsolatedMtpHostTests fails when the floor catches up. -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.Testing.Platform" Version="2.3.1" />
-    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport.Abstractions" Version="2.3.1" />
+    <PackageReference Include="Microsoft.Testing.Platform" Version="2.5.3" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport.Abstractions" Version="2.5.3" />
   </ItemGroup>
 
 </Project>
